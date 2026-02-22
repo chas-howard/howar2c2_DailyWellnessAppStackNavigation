@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="howar2c2_DailyWellnessAppStackNavigation.StatusPage"
+             Title="Status Page">
+    <VerticalStackLayout Spacing="50" Margin="20">
+        <Label
+            Text="Wellness Score"
+            FontSize="Large"
+            VerticalOptions="Center"
+            HorizontalOptions="Center" />
+        <Frame HorizontalOptions="Center"
+               Padding="50"
+               HasShadow="True"
+               BorderColor="AntiqueWhite">
+            <VerticalStackLayout Spacing="10">
+                <Label 
+                x:Name="LblWellnessScore"
+                FontSize="40"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"
+                FontAutoScalingEnabled="True"
+                LineBreakMode="NoWrap"
+                />
+                <Label 
+                Text=" Your wellness score is: "
+                FontSize="25"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"
+                FontAutoScalingEnabled="True"
+                LineBreakMode="NoWrap"/>
+                <Label 
+                x:Name="LblHowWell"
+                FontSize="40"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Frame>
+        <Button Grid.Row="11" 
+            Grid.ColumnSpan="10" 
+            Text="View Recommendations" 
+            FontSize="Medium" 
+            FontAttributes="Bold" 
+            HorizontalOptions="Center" 
+            CornerRadius="20" 
+            BackgroundColor="MediumPurple" 
+            x:Name="BtnSubmission" 
+            Clicked="BtnSubmission_Clicked" />
+    </VerticalStackLayout>
+</ContentPage>

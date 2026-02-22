@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="howar2c2_DailyWellnessAppStackNavigation.MainPage">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, *"
+           ColumnDefinitions="*,*"
+           Margin="20"
+           RowSpacing="30"
+           ColumnSpacing="20">
+            <Label 
+                Text="Choose your gender"
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                FontSize="Large"
+                TextColor="#0a0e29" />
+            <Frame Grid.Row="1"
+                   Grid.Column ="0"
+                   Padding="20"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   BorderColor="#0a0e29"
+                   x:Name="FrameMale">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="male.png"
+                           HeightRequest="100" />
+                    <Label Text="Male"
+                           HorizontalOptions="Center"
+                           FontSize="Body" />
+                </VerticalStackLayout>
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="TapMale"
+                                          Tapped="TapMale_Tapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <Frame Grid.Row="1"
+                   Grid.Column ="1"
+                   Padding="20"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   BorderColor="#0a0e29"
+                   x:Name="FrameFemale">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="female.png"
+               HeightRequest="100" />
+                    <Label Text="Female"
+               HorizontalOptions="Center"
+               FontSize="Body" />
+                </VerticalStackLayout>
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="TapFemale"
+                              Tapped="TapFemale_Tapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+            <Label Text="How many hours did you sleep last night?"
+                   HorizontalOptions="Center"
+                   Grid.ColumnSpan="12"
+                   Grid.Row="2"
+                   FontSize="Large"
+                   />
+            <Slider ThumbColor="MediumPurple"
+                    x:Name="SleepHours"
+                    Grid.ColumnSpan="10"
+                    Grid.Row="3"
+                    Minimum="0"
+                    Maximum="12"
+                    Value="8" />
+            <Label HorizontalOptions="Center"
+                   Grid.ColumnSpan="10"
+                   Grid.Row="4"
+                   FontSize="Medium"
+                   FontAttributes="Bold"
+                   Text="{Binding Source={x:Reference SleepHours},Path=Value, StringFormat='{0:F0}'}"
+                   x:Name="LblSleepHours" />
+            <Label Text="What would you rate your stress level at? (0 = Very Calm, 10 = Very Stressed)"
+                   HorizontalOptions="Center"
+                   Grid.ColumnSpan="12"
+                   Grid.Row="5"
+                   FontSize="Large"
+                   />
+            <Slider ThumbColor="MediumPurple"
+                    x:Name="StressLevel"
+                    Grid.ColumnSpan="10"
+                    Grid.Row="6"
+                    Minimum="0"
+                    Maximum="10"
+                    Value="4" />
+            <Label HorizontalOptions="Center"
+                   Grid.ColumnSpan="10"
+                   Grid.Row="7"
+                   FontSize="Medium"
+                   FontAttributes="Bold"
+                   Text="{Binding Source={x:Reference StressLevel},Path=Value, StringFormat='{0:F0}'}"
+                   x:Name="LblStressLvl" />
+            <Label Text="How many minutes did you exercise today (Any exercise, walking, or physical activity)"
+                   HorizontalOptions="Center"
+                   Grid.ColumnSpan="12"
+                   Grid.Row="8"
+                   FontSize="Large" />
+            <Slider ThumbColor="MediumPurple"
+                   x:Name="ActivityHours"
+                   Grid.ColumnSpan="10"
+                   Grid.Row="9"
+                   Minimum="0"
+                   Maximum="120"
+                   Value="30" />
+            <Label HorizontalOptions="Center"
+                   Grid.ColumnSpan="10"
+                   Grid.Row="10"
+                   FontSize="Medium"
+                   FontAttributes="Bold"
+                   Text="{Binding Source={x:Reference ActivityHours},Path=Value, StringFormat='{0:F0}'}"
+                   x:Name="LblActivityHrs" />
+            <Button Grid.Row="11" 
+                    Grid.ColumnSpan="10" 
+                    Text="View Results" 
+                    FontSize="Medium" 
+                    FontAttributes="Bold" 
+                    HorizontalOptions="Center" 
+                    CornerRadius="20" 
+                    BackgroundColor="MediumPurple" 
+                    x:Name="BtnSubmission" 
+                    Clicked="BtnSubmission_Clicked" />
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
